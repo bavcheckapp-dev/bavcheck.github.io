@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BavCheck — BMW Diagnostics & Inspection</title>
+  <meta name="description" content="BavCheck is the professional-grade BMW diagnostics app. Scan your car, run pre-purchase inspections, and get AI-powered fault explanations — right from your iPhone." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg0: #0d0d0f;
+      --bg1: #141417;
+      --bg2: #1c1c21;
+      --cyan: #00d4ff;
+      --blue: #3a7bd5;
+      --text: #f0f0f4;
+      --text-dim: #9a9aaa;
+      --text-mute: #5a5a6a;
+      --line: rgba(255,255,255,0.07);
+      --radius: 20px;
+    }
+
+    body {
+      background: var(--bg0);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { opacity: 0.8; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(13,13,15,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+    .logo span { color: var(--cyan); }
+    nav .nav-links { display: flex; gap: 32px; }
+    nav .nav-links a { color: var(--text-dim); font-size: 14px; font-weight: 500; }
+    nav .nav-links a:hover { color: var(--text); opacity: 1; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 100px 24px 80px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.2);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 62px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+    h1 em { font-style: normal; color: var(--cyan); }
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-dim);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+    }
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--cyan);
+      color: #000;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 100px;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.88; color: #000; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--bg2);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 100px;
+      border: 1px solid var(--line);
+    }
+    .btn-secondary:hover { opacity: 0.8; color: var(--text); }
+
+    /* REQUIREMENT BADGE */
+    .req-note {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--text-mute);
+      letter-spacing: 0.3px;
+    }
+
+    /* FEATURES */
+    .section {
+      padding: 80px 24px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-dim);
+      margin-bottom: 52px;
+      max-width: 520px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--bg1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(0,212,255,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* DIVIDER */
+    hr { border: none; border-top: 1px solid var(--line); }
+
+    /* PLANS */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .plan-card {
+      background: var(--bg1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .plan-card.featured {
+      border-color: rgba(0,212,255,0.4);
+      background: linear-gradient(135deg, rgba(0,212,255,0.06), rgba(58,123,213,0.06));
+    }
+    .plan-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .plan-name {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .plan-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: -0.5px;
+    }
+    .plan-price span {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-dim);
+    }
+    .plan-desc {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin: 12px 0 20px;
+      line-height: 1.5;
+    }
+    .plan-features { list-style: none; }
+    .plan-features li {
+      font-size: 13px;
+      color: var(--text-dim);
+      padding: 5px 0;
+      display: flex;
+      gap: 8px;
+    }
+    .plan-features li::before {
+      content: "✓";
+      color: var(--cyan);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* REQUIREMENTS */
+    .req-box {
+      background: var(--bg1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .req-icon { font-size: 28px; flex-shrink: 0; }
+    .req-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .req-box p { font-size: 14px; color: var(--text-dim); line-height: 1.6; }
+    .adapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .adapter-pill {
+      font-size: 12px;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: 4px 12px;
+      color: var(--text-dim);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-left { font-size: 13px; color: var(--text-mute); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 13px; color: var(--text-dim); }
+
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      nav .nav-links { display: none; }
+      .hero { padding: 70px 20px 60px; }
+      .section { padding: 60px 20px; }
+      footer { padding: 32px 20px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Bav<span>Check</span></div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:bavcheck.app@gmail.com">Support</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">BMW Diagnostics &amp; Inspection</div>
+    <h1>Know your BMW<br/><em>inside out.</em></h1>
+    <p class="hero-sub">Professional-grade OBD diagnostics, AI fault explanations, and guided pre-purchase inspections — all from your iPhone.</p>
+    <div class="cta-row">
+      <a href="#" class="btn-primary" id="appstore-link">
+        <!-- Apple logo SVG -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on the App Store
+      </a>
+      <a href="#features" class="btn-secondary">See features ↓</a>
+    </div>
+    <p class="req-note">Requires a Bluetooth OBD-II adapter · iPhone with iOS 17+</p>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <hr style="margin-bottom: 80px;" />
+    <div class="section-label">What it does</div>
+    <h2>Everything your BMW<br/>has been hiding.</h2>
+    <p class="section-sub">One app that reads every ECU module in your BMW, explains faults in plain language, and helps you make smart decisions.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Full ECU Scan</h3>
+        <p>Reads every module — engine, gearbox, ABS, suspension, airbags, and more — in under 90 seconds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Fault Explanations</h3>
+        <p>Each fault code is explained in plain English with likely causes, urgency level, and estimated repair cost.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Pre-Purchase Inspection</h3>
+        <p>7-step guided inspection before buying a used BMW. Detects hidden faults, mileage tampering, and cleared codes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Health Score &amp; Trends</h3>
+        <p>Your BMW gets a health score that tracks over time. See if it's getting better or worse between services.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>PDF Reports</h3>
+        <p>Export a professional inspection report to share with a mechanic, seller, or buyer. Signed and timestamped.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚗</div>
+        <h3>Multi-Vehicle Garage</h3>
+        <p>Add multiple BMWs with VIN, chassis code, year, and mileage. Switch between vehicles in one tap.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section class="section">
+    <hr style="margin-bottom: 80px;" />
+    <div class="section-label">Requirements</div>
+    <h2>What you need</h2>
+    <p class="section-sub" style="margin-bottom: 28px;">BavCheck works with any BMW produced after 1996 and a compatible Bluetooth OBD-II adapter.</p>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div class="req-box">
+        <div class="req-icon">📱</div>
+        <div>
+          <h3>iPhone with iOS 17 or later</h3>
+          <p>BavCheck is built for the latest iOS. Works on all modern iPhones.</p>
+        </div>
+      </div>
+      <div class="req-box">
+        <div class="req-icon">🔌</div>
+        <div>
+          <h3>Bluetooth OBD-II Adapter</h3>
+          <p>Plug into the OBD-II port under your dashboard (driver's side). The following adapters are tested and recommended:</p>
+          <div class="adapters">
+            <span class="adapter-pill">OBDLink CX</span>
+            <span class="adapter-pill">Vgate iCar Pro BLE</span>
+            <span class="adapter-pill">vLinker BM+</span>
+            <span class="adapter-pill">UniCarScan UCSI-2100</span>
+            <span class="adapter-pill">Veepeak OBDCheck BLE</span>
+          </div>
+        </div>
+      </div>
+      <div class="req-box">
+        <div class="req-icon">🚘</div>
+        <div>
+          <h3>Any BMW made after 1996</h3>
+          <p>From the classic E30 to the latest G-series. Full coverage across all chassis codes including M-series, X-series, and Z-series.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <hr style="margin-bottom: 80px;" />
+    <div class="section-label">Pricing</div>
+    <h2>Start free.<br/>Upgrade when ready.</h2>
+    <p class="section-sub">Basic features are free forever. Upgrade to unlock unlimited scans, AI diagnostics, and professional reports.</p>
+
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-badge">Free</div>
+        <div class="plan-name">Guest</div>
+        <div class="plan-price">€0 <span>/ forever</span></div>
+        <p class="plan-desc">Get started with basic scanning and fault code lookup.</p>
+        <ul class="plan-features">
+          <li>1 vehicle</li>
+          <li>Basic fault code lookup</li>
+          <li>OBD live data</li>
+        </ul>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Owner</div>
+        <div class="plan-price">€4.99 <span>/ month</span></div>
+        <p class="plan-desc">Everything you need to monitor and maintain your BMW.</p>
+        <ul class="plan-features">
+          <li>Unlimited scans</li>
+          <li>AI fault explanations</li>
+          <li>PDF reports</li>
+          <li>14-month health history</li>
+          <li>Up to 3 vehicles</li>
+          <li>Failure predictions</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-badge">One-time</div>
+        <div class="plan-name">Inspection</div>
+        <div class="plan-price">€7.99 <span>/ once</span></div>
+        <p class="plan-desc">Buying a used BMW? Run one full pre-purchase inspection.</p>
+        <ul class="plan-features">
+          <li>Full 7-step inspection wizard</li>
+          <li>Mileage tamper detection</li>
+          <li>Fraud flag analysis</li>
+          <li>Buy / Negotiate / Walk Away verdict</li>
+          <li>Shareable PDF report</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <div class="plan-badge">Dealer / Workshop</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">€19.99 <span>/ month</span></div>
+        <p class="plan-desc">For workshops and dealers running multiple inspections per day.</p>
+        <ul class="plan-features">
+          <li>Everything in Owner</li>
+          <li>Batch inspect multiple vehicles</li>
+          <li>Unlimited vehicles</li>
+          <li>Branded PDF reports</li>
+          <li>Priority AI processing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">
+      © 2026 BavCheck · <a href="mailto:bavcheck.app@gmail.com">bavcheck.app@gmail.com</a>
+    </div>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:bavcheck.app@gmail.com">Support</a>
+    </div>
+  </footer>
+
+</body>
+</html>

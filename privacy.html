@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — BavCheck</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg0: #0d0d0f;
+      --bg1: #141417;
+      --bg2: #1c1c21;
+      --cyan: #00d4ff;
+      --text: #f0f0f4;
+      --text-dim: #9a9aaa;
+      --text-mute: #5a5a6a;
+      --line: rgba(255,255,255,0.07);
+    }
+    body {
+      background: var(--bg0);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(13,13,15,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .logo { font-size: 18px; font-weight: 700; color: var(--text); }
+    .logo span { color: var(--cyan); }
+    .back { font-size: 14px; color: var(--text-dim); }
+    .back:hover { color: var(--text); }
+
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 24px 100px;
+    }
+    .page-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 8px;
+    }
+    .updated {
+      font-size: 13px;
+      color: var(--text-mute);
+      margin-bottom: 48px;
+    }
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 40px 0 12px;
+      color: var(--text);
+    }
+    p {
+      font-size: 15px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+    ul {
+      margin: 0 0 16px 20px;
+    }
+    ul li {
+      font-size: 15px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .highlight-box {
+      background: var(--bg1);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+    .highlight-box p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-dim);
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-mute);
+    }
+    footer a { color: var(--text-dim); margin: 0 12px; }
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .content { padding: 40px 20px 80px; }
+      h1 { font-size: 28px; }
+      footer { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Bav<span>Check</span></div>
+    <a href="index.html" class="back">← Back</a>
+  </nav>
+
+  <div class="content">
+    <div class="page-label">Legal</div>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 16 May 2026</p>
+
+    <div class="highlight-box">
+      <p><strong style="color: #f0f0f4;">The short version:</strong> BavCheck is built to be private by default. Your VIN is masked, your data stays on your device, and we never sell your information to anyone.</p>
+    </div>
+
+    <h2>1. Who We Are</h2>
+    <p>BavCheck ("the app", "we", "us") is an iOS application developed by an independent developer. Contact: <a href="mailto:bavcheck.app@gmail.com">bavcheck.app@gmail.com</a>.</p>
+
+    <h2>2. What Data We Collect</h2>
+    <p>BavCheck collects the minimum data necessary to provide its features:</p>
+    <ul>
+      <li><strong>Vehicle data:</strong> VIN (Vehicle Identification Number), chassis code, model year, mileage, and scan results from your OBD-II adapter. This data is stored exclusively on your device using Apple's SwiftData framework.</li>
+      <li><strong>Diagnostic data:</strong> Fault codes (DTCs), sensor readings, and health scores read from your vehicle's ECU modules.</li>
+      <li><strong>Account information (optional):</strong> If you sign in with Apple, we receive your Apple-provided display name and email address (or a private relay address). This is stored in the iOS Keychain on your device only.</li>
+      <li><strong>Anonymous analytics:</strong> We collect anonymous, aggregated data about which features are used (e.g., "scan started", "report generated"). No personal identifiers, VINs, or vehicle data are included. You can opt out in Settings → Privacy & Data.</li>
+    </ul>
+
+    <h2>3. What We Do NOT Collect</h2>
+    <ul>
+      <li>We do not collect your full VIN — the last 6 digits are masked in all exports and API calls</li>
+      <li>We do not collect your location</li>
+      <li>We do not track your browsing behaviour</li>
+      <li>We do not build advertising profiles</li>
+      <li>We do not sell your data to any third party</li>
+    </ul>
+
+    <h2>4. How Your Data Is Stored</h2>
+    <p>All vehicle and scan data is stored locally on your iPhone using Apple's SwiftData framework. Your VIN and Sign in with Apple credentials are stored in the iOS Keychain with AES-256 encryption. Data is never uploaded to our servers.</p>
+    <p>If you generate a PDF report and choose to share it, you are responsible for where that file goes. BavCheck does not upload reports anywhere automatically.</p>
+
+    <h2>5. Third-Party Services</h2>
+    <p>BavCheck uses the following third-party services:</p>
+    <ul>
+      <li><strong>Firebase (Google):</strong> Firebase Storage hosts vehicle sketch images, identified only by chassis code (e.g., "F30"). No personal data is sent.</li>
+      <li><strong>Anthropic Claude API:</strong> When AI diagnostics are enabled, anonymised fault code data is sent to Anthropic's API. Your VIN's last 6 digits are always masked before transmission. <a href="https://www.anthropic.com/privacy" target="_blank">Anthropic privacy policy</a>.</li>
+      <li><strong>Sign in with Apple:</strong> If you create an account, Apple handles authentication and provides a stable user identifier and optional email. <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple privacy policy</a>.</li>
+      <li><strong>Apple StoreKit:</strong> In-app purchases (Owner Plan, Single Inspection, Dealer Plan) are processed entirely by Apple. We do not receive or store payment information.</li>
+    </ul>
+
+    <h2>6. AI Diagnostics</h2>
+    <p>When you use the AI fault explanation feature, BavCheck sends anonymised fault code data (DTC codes, sensor values, and chassis code) to the Anthropic Claude API. The following steps are taken to protect your privacy:</p>
+    <ul>
+      <li>The last 6 characters of your VIN are replaced with "••••••" before transmission</li>
+      <li>No account information or personal identifiers are included in API requests</li>
+      <li>You can disable AI diagnostics at any time in Settings → AI Diagnostics</li>
+    </ul>
+
+    <h2>7. Children's Privacy</h2>
+    <p>BavCheck is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+    <h2>8. Your Rights</h2>
+    <p>Because your data lives on your device, you are always in control:</p>
+    <ul>
+      <li><strong>Delete scan data:</strong> Settings → Privacy & Data → Delete all scan data</li>
+      <li><strong>Delete your account:</strong> Settings → Delete Account (removes everything)</li>
+      <li><strong>Opt out of analytics:</strong> Settings → Privacy & Data → toggle off "Share anonymous analytics"</li>
+      <li><strong>Request data information:</strong> Email <a href="mailto:bavcheck.app@gmail.com">bavcheck.app@gmail.com</a></li>
+    </ul>
+
+    <h2>9. Data Retention</h2>
+    <p>Your data is retained on your device until you delete it or uninstall the app. Deleting the app removes all locally stored data. Firebase may retain chassis-code-based image request logs for up to 90 days in accordance with Google's standard log retention policy.</p>
+
+    <h2>10. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we'll update the date at the top of this page. Continued use of the app after changes means you accept the updated policy.</p>
+
+    <h2>11. Contact</h2>
+    <p>Questions, concerns, or requests? Reach us at:<br/>
+    <a href="mailto:bavcheck.app@gmail.com">bavcheck.app@gmail.com</a></p>
+  </div>
+
+  <footer>
+    © 2026 BavCheck ·
+    <a href="index.html">Home</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="mailto:bavcheck.app@gmail.com">Support</a>
+  </footer>
+
+</body>
+</html>
