@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>BavCheck — Privacy Policy</title>
+<style>:root{
+  --bg:#0A0A0B; --card:#141416; --line:#26262a;
+  --text:#EDEDEF; --dim:#B4B4BC; --mute:#7A7A83;
+  --cyan:#00AEEF; --amber:#F5A623;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#F6F7F9; --card:#FFFFFF; --line:#E2E4E8;
+         --text:#1A1A1E; --dim:#3C3C44; --mute:#6A6A72; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:48px 22px 80px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+header.site .name{font-size:22px;font-weight:700;letter-spacing:.5px}
+header.site .tag{color:var(--mute);font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin:18px 0 34px;
+  padding:8px 14px;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;color:var(--mute);font-size:13px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+h1{font-size:30px;margin:.2em 0 .1em;letter-spacing:-.02em}
+section{margin:30px 0}
+section h2{color:var(--cyan);font-size:12px;font-weight:600;letter-spacing:1.4px;
+  text-transform:uppercase;margin:0 0 10px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+section p{color:var(--dim);margin:0 0 12px}
+section ul{color:var(--dim);margin:0 0 12px;padding-left:20px}
+section li{margin:0 0 8px}
+.disclaimer{display:flex;gap:12px;padding:16px;margin:26px 0;
+  background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.3);border-radius:12px}
+.disclaimer .t{color:var(--amber);font-size:11px;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;margin-bottom:6px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.disclaimer p{color:var(--dim);margin:0;font-size:14px}
+footer.note{margin-top:44px;padding:16px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;color:var(--mute);font-size:13px}
+footer.note strong{color:var(--text);display:block;margin-bottom:4px}
+.home-links{list-style:none;padding:0;margin:28px 0}
+.home-links li{margin:0 0 14px}
+.home-links a{display:block;padding:18px 20px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;font-size:17px;font-weight:600}
+.home-links a:hover{border-color:var(--cyan);text-decoration:none}
+.home-links .sub{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:3px}
+.foot{margin-top:60px;color:var(--mute);font-size:12px;text-align:center}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><span class="name">BavCheck</span><span class="tag">Premium BMW diagnostics</span></header>
+<h1>Privacy Policy</h1>
+<div class="badge">Effective: 6 July 2026</div>
+<section><h2>Who We Are</h2>
+        <p>BavCheck is developed and operated by an independent developer (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;). This Privacy Policy explains what data we collect when you use the BavCheck iOS application, why we collect it, and what rights you have over it.</p>
+        <p>This policy applies to all users worldwide, with additional rights for users in the European Economic Area (GDPR — Regulation (EU) 2016/679) and California (CCPA/CPRA).</p>
+        <p>Data controller contact: bavcheck.app@gmail.com. We do not appoint a formal Data Protection Officer, as we qualify for the small operator exemption under applicable guidance, but we take data protection obligations seriously and respond to all privacy enquiries.</p>
+</section>
+<section><h2>Data We Collect</h2>
+        <p>Vehicle data — When you add a vehicle, we store the chassis code, model year, display name, and mileage locally on your device in a local database protected by iOS Data Protection (encrypted at rest when your device is locked). Vehicle Identification Numbers (VINs) are stored exclusively in the iOS Keychain and are never written to the app&#x27;s database in plain text.</p>
+        <p>Diagnostic data — OBD-II scan results including DTC fault codes, live sensor readings, health scores, and scan timestamps are stored locally on your device. They are never uploaded to our servers without your explicit action (e.g. generating a shareable report).</p>
+        <p>AI interactions — When you request a fault explanation or pre-purchase inspection, anonymised diagnostic data (no raw VIN, no personal identifiers, last 6 VIN digits always masked) is sent to Google&#x27;s Gemini API for interpretation via a Cloudflare Worker proxy. Google&#x27;s Privacy Policy and the Google Cloud Data Processing Addendum apply. No personal identifiers leave your device in these requests.</p>
+        <p>Account data — When you sign in with Apple, we receive only a stable user identifier and, optionally, your name and email address (or Apple&#x27;s private relay address). We do not receive your Apple ID password. This data is stored in the iOS Keychain on your device only — never on our servers.</p>
+        <p>Rate limiting data — AI usage counts are stored in the iOS Keychain, tied to your Apple user ID hash (SHA-256). Free-tier users: 3 AI requests per calendar day (resets at midnight UTC). Owner Plan users: 60 AI requests per calendar month (resets on the 1st). This prevents circumvention through app reinstallation.</p>
+        <p>Subscription data — In-app purchase status is managed by StoreKit 2 and Apple&#x27;s servers. We store an inspection credit flag in the iOS Keychain when applicable.</p>
+        <p>HMAC authentication — Each API request is signed with HMAC-SHA256 to prevent unauthorised access. Signatures include a timestamp and nonce for replay protection.</p>
+        <p>Vehicle sketch images — When you add a vehicle whose chassis code is not bundled in the app, we fetch the corresponding silhouette image from Firebase Storage using only the chassis code (e.g. &quot;G20&quot;). No personal data or VIN is transmitted in this request.</p>
+        <p>Analytics — Anonymised, non-identifiable usage events (e.g. &quot;scan started&quot;, &quot;report generated&quot;) are recorded locally on your device with no personal data, no VIN, and no device fingerprint. These events are not transmitted to our servers. Analytics can be disabled in Settings → Privacy &amp; Data.</p>
+        <p>Local notifications — If you grant notification permission (optional, via Settings → Notifications in the App), BavCheck may send you local notifications for: CBS service interval reminders (oil, brake fluid, vehicle inspection) when scan data shows a service is due within 60 days or overdue; an annual scan reminder 365 days after your last scan; a health score drop alert when your vehicle&#x27;s score falls more than 10 points between scans; and a report expiry warning 7 days before a PDF is automatically deleted. Notification permission is never requested without your explicit action. You can withdraw permission at any time via iOS Settings → BavCheck → Notifications. No notification data is transmitted off-device.</p>
+</section>
+<section><h2>How We Use Your Data</h2>
+        <p>We use your data to: (1) provide the core BavCheck features — scanning, diagnostics, inspection reports, and health history; (2) improve the accuracy of AI fault interpretations through aggregated, anonymised feedback; (3) send local service reminders and alerts — if you grant notification permission, we send CBS service interval reminders (oil, brake fluid, vehicle inspection), an annual scan nudge, a health score drop alert when your score falls more than 10 points between scans, and a report expiry warning 7 days before a PDF is auto-deleted; (4) manage your subscription and process payments via the App Store; (5) enforce fair usage rate limits and prevent abuse; (6) comply with legal obligations.</p>
+        <p>We do not use your data for advertising. We do not sell your data to third parties. We do not build user profiles for marketing purposes.</p>
+</section>
+<section><h2>Legal Basis for Processing (GDPR)</h2>
+        <p>For users in the European Economic Area, we process personal data on the following legal bases under GDPR Article 6:</p>
+        <ul><li>Performance of a contract (Art. 6(1)(b)) — vehicle data, diagnostic data, account data, subscription and payment data, and AI interactions are processed to provide the BavCheck service you signed up for.</li><li>Legitimate interests (Art. 6(1)(f)) — rate limiting, HMAC security signatures, fraud prevention, and crash/error diagnostics. Our legitimate interest is the security and fair operation of the service. These interests are not overridden by your privacy rights because the data involved is minimal, technical, and never used for profiling.</li><li>Consent (Art. 6(1)(a)) — anonymised analytics events. You may withdraw consent at any time by disabling analytics in Settings → Privacy &amp; Data. Withdrawal does not affect the lawfulness of processing before withdrawal.</li></ul>
+        <p>Where we rely on legitimate interests, you have the right to object. Contact bavcheck.app@gmail.com to exercise this right.</p>
+</section>
+<section><h2>Data Sharing</h2>
+        <p>We share data with the following third parties only to the extent necessary to provide the service:</p>
+        <ul><li>Google LLC (USA) — the Gemini API receives anonymised diagnostic prompts (no VIN, no personal identifiers) for AI fault interpretation via a Cloudflare Worker proxy. Google&#x27;s Privacy Policy and the Google Cloud Data Processing Addendum apply. Transfer safeguards: see &quot;International Data Transfers&quot; below.</li><li>Cloudflare, Inc. (USA) — operates the Worker proxy through which AI requests are routed. Cloudflare processes request metadata (IP address, timestamps) as a network intermediary. Cloudflare&#x27;s Data Processing Addendum applies.</li><li>Apple Inc. — processes App Store payments and Sign in with Apple authentication. Apple&#x27;s Privacy Policy applies.</li><li>Google LLC / Firebase (USA) — Firebase Storage hosts vehicle sketch images identified only by chassis code (e.g. &quot;F30&quot;); Firebase Firestore stores sketch metadata (chassis code → image path mappings). No personal data, VINs, or scan results are transmitted to Firebase.</li></ul>
+        <p>We will disclose data to law enforcement only where required by applicable law and only to the minimum extent legally required. We will notify you of such disclosures where permitted by law.</p>
+</section>
+<section><h2>International Data Transfers</h2>
+        <p>BavCheck is operated from Ireland. When we send anonymised diagnostic data to Google or Cloudflare (both US-based companies), this constitutes a transfer of data outside the European Economic Area.</p>
+        <p>Safeguards for these transfers:</p>
+        <ul><li>Google LLC (Gemini API and Firebase) — Google is certified under the EU-US Data Privacy Framework (adequacy decision of July 2023) and offers Standard Contractual Clauses (SCCs) approved by the European Commission under GDPR Article 46(2)(c) in the Google Cloud Data Processing Addendum.</li><li>Cloudflare, Inc. — Cloudflare is certified under the EU-US Data Privacy Framework and offers SCCs in its Data Processing Addendum.</li></ul>
+        <p>You may request a copy of the applicable transfer safeguards by emailing bavcheck.app@gmail.com.</p>
+</section>
+<section><h2>Data Retention</h2>
+        <p>All vehicle, scan, and report data lives on your device and is retained until you delete it or wipe the app. If you delete the app, iOS removes all app data automatically.</p>
+        <p>Report storage per tier:</p>
+        <ul><li>Owner Plan — up to 60 reports stored. When the cap is reached, the oldest report (PDF and record) is permanently deleted to make room. PDF files are also automatically deleted 30 days after generation; you receive a 7-day advance in-app notification before deletion. Report metadata is retained.</li><li>Single Inspection — 1 report stored. Generating a new report permanently replaces the existing one (PDF and record). PDFs are not subject to time-based deletion.</li><li>Free Tier — 1 report stored. Generating a new report permanently replaces the existing one.</li></ul>
+        <p>Account data (email, name, subscription status) exists only on your device in the iOS Keychain. It is cleared when you delete your account or sign out.</p>
+        <p>Anonymised analytics events are stored only on your device in a size-capped log (oldest events are automatically removed first) and are deleted entirely when you delete the app or disable analytics.</p>
+</section>
+<section><h2>Your Rights (GDPR &amp; CCPA/CPRA)</h2>
+        <p>Regardless of where you live, you can:</p>
+        <ul><li>Access — request a copy of all personal data we hold about you.</li><li>Correction — ask us to correct inaccurate data.</li><li>Deletion — request erasure of your personal data (&quot;right to be forgotten&quot;). Tap Settings → Delete Account to initiate this in-app. We complete deletion within 30 days.</li><li>Portability — receive your data in a machine-readable format.</li><li>Objection — object to processing based on legitimate interests.</li><li>Restriction — ask us to pause processing while a dispute is resolved.</li><li>Withdraw consent — for analytics, disable in Settings → Privacy &amp; Data at any time.</li></ul>
+        <p>EEA users have the right to lodge a complaint with their national Data Protection Authority. A list of EEA supervisory authorities is available at edpb.europa.eu.</p>
+        <p>California users have the right to: know what personal information is collected (see &quot;Data We Collect&quot;); know whether personal information is sold or disclosed (we do not sell personal data); opt out of the sale of personal information (not applicable — we do not sell data); non-discrimination for exercising privacy rights.</p>
+        <p>To exercise any right, email bavcheck.app@gmail.com. We will verify your identity before acting on any request and respond within 30 days (or 45 days where permitted).</p>
+</section>
+<section><h2>Security</h2>
+        <p>We implement the following security measures:</p>
+        <ul><li>VINs are stored exclusively in the iOS Keychain (kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly) and never in plain text.</li><li>All network requests use TLS 1.2 or later (TLS 1.3 where supported), enforced by iOS App Transport Security.</li><li>Local databases are protected by iOS Data Protection and encrypted at rest while your device is locked.</li><li>No sensitive data appears in system logs.</li><li>API requests are authenticated with HMAC-SHA256 signatures and protected against replay attacks via nonce-based deduplication with a 120-second window.</li><li>Rate limiting counters are stored in the iOS Keychain (not UserDefaults) to prevent reset through app reinstallation or backup restoration.</li><li>AI diagnostic prompts are sanitised to remove injection attempts before transmission.</li></ul>
+        <p>Data breach notification: In the unlikely event of a data breach affecting your personal data, we will notify you and the relevant supervisory authority within 72 hours of becoming aware, as required by GDPR Articles 33 and 34, where technically feasible and legally required.</p>
+        <p>Despite these measures, no system is completely secure. If you believe your account has been compromised, contact bavcheck.app@gmail.com immediately.</p>
+</section>
+<section><h2>Children&#x27;s Privacy</h2>
+        <p>BavCheck is not directed at children under the age of 13 (or 16 in the EEA under GDPR Article 8). We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, contact bavcheck.app@gmail.com and we will delete it promptly.</p>
+</section>
+<section><h2>Changes to This Policy</h2>
+        <p>We may update this Privacy Policy when we add new features or when the law requires it. We will notify you of material changes via an in-app banner or, if you have provided an email address, by email, at least 30 days before the change takes effect. The &quot;Effective&quot; date at the top of this page reflects the date of the most recent revision. For material changes, continued use of BavCheck after the effective date constitutes acceptance of the revised policy.</p>
+</section>
+<footer class="note"><strong>Contact us</strong>For privacy requests — access, deletion, correction, or portability under GDPR/CCPA — email <a href="mailto:bavcheck.app@gmail.com">bavcheck.app@gmail.com</a>. We respond within 30 days.</footer>
+<p style="margin-top:28px"><a href="./">&larr; Back to BavCheck</a></p>
+<div class="foot">BavCheck — independent BMW diagnostics. Not affiliated with BMW AG.</div>
+</div>
+</body>
+</html>
