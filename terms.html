@@ -1,211 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms of Use — BavCheck</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg0: #0d0d0f;
-      --bg1: #141417;
-      --cyan: #00d4ff;
-      --text: #f0f0f4;
-      --text-dim: #9a9aaa;
-      --text-mute: #5a5a6a;
-      --line: rgba(255,255,255,0.07);
-    }
-    body {
-      background: var(--bg0);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--cyan); text-decoration: none; }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 40px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(13,13,15,0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .logo { font-size: 18px; font-weight: 700; color: var(--text); }
-    .logo span { color: var(--cyan); }
-    .back { font-size: 14px; color: var(--text-dim); }
-    .back:hover { color: var(--text); }
-    .content {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 64px 24px 100px;
-    }
-    .page-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      margin-bottom: 8px;
-    }
-    .updated {
-      font-size: 13px;
-      color: var(--text-mute);
-      margin-bottom: 48px;
-    }
-    h2 {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 40px 0 12px;
-      color: var(--text);
-    }
-    p {
-      font-size: 15px;
-      color: var(--text-dim);
-      margin-bottom: 16px;
-    }
-    ul {
-      margin: 0 0 16px 20px;
-    }
-    ul li {
-      font-size: 15px;
-      color: var(--text-dim);
-      margin-bottom: 6px;
-    }
-    .warning-box {
-      background: rgba(255,180,0,0.05);
-      border: 1px solid rgba(255,180,0,0.2);
-      border-radius: 12px;
-      padding: 20px 24px;
-      margin: 24px 0;
-    }
-    .warning-box p {
-      margin: 0;
-      font-size: 15px;
-      color: var(--text-dim);
-    }
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 32px 40px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-mute);
-    }
-    footer a { color: var(--text-dim); margin: 0 12px; }
-    @media (max-width: 600px) {
-      nav { padding: 16px 20px; }
-      .content { padding: 40px 20px 80px; }
-      h1 { font-size: 28px; }
-      footer { padding: 28px 20px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>BavCheck — Terms of Use</title>
+<style>:root{
+  --bg:#0A0A0B; --card:#141416; --line:#26262a;
+  --text:#EDEDEF; --dim:#B4B4BC; --mute:#7A7A83;
+  --cyan:#00AEEF; --amber:#F5A623;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#F6F7F9; --card:#FFFFFF; --line:#E2E4E8;
+         --text:#1A1A1E; --dim:#3C3C44; --mute:#6A6A72; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:48px 22px 80px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+header.site .name{font-size:22px;font-weight:700;letter-spacing:.5px}
+header.site .tag{color:var(--mute);font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin:18px 0 34px;
+  padding:8px 14px;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;color:var(--mute);font-size:13px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+h1{font-size:30px;margin:.2em 0 .1em;letter-spacing:-.02em}
+section{margin:30px 0}
+section h2{color:var(--cyan);font-size:12px;font-weight:600;letter-spacing:1.4px;
+  text-transform:uppercase;margin:0 0 10px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+section p{color:var(--dim);margin:0 0 12px}
+section ul{color:var(--dim);margin:0 0 12px;padding-left:20px}
+section li{margin:0 0 8px}
+.disclaimer{display:flex;gap:12px;padding:16px;margin:26px 0;
+  background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.3);border-radius:12px}
+.disclaimer .t{color:var(--amber);font-size:11px;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;margin-bottom:6px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.disclaimer p{color:var(--dim);margin:0;font-size:14px}
+footer.note{margin-top:44px;padding:16px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;color:var(--mute);font-size:13px}
+footer.note strong{color:var(--text);display:block;margin-bottom:4px}
+.home-links{list-style:none;padding:0;margin:28px 0}
+.home-links li{margin:0 0 14px}
+.home-links a{display:block;padding:18px 20px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;font-size:17px;font-weight:600}
+.home-links a:hover{border-color:var(--cyan);text-decoration:none}
+.home-links .sub{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:3px}
+.foot{margin-top:60px;color:var(--mute);font-size:12px;text-align:center}</style>
 </head>
 <body>
-
-  <nav>
-    <div class="logo">Bav<span>Check</span></div>
-    <a href="index.html" class="back">← Back</a>
-  </nav>
-
-  <div class="content">
-    <div class="page-label">Legal</div>
-    <h1>Terms of Use</h1>
-    <p class="updated">Last updated: 16 May 2026</p>
-
-    <div class="warning-box">
-      <p>⚠️ <strong style="color: #f0f0f4;">Important:</strong> BavCheck is a diagnostic tool for informational purposes only. It does not replace professional automotive inspection, qualified mechanic assessment, or manufacturer-authorised service. Always consult a qualified professional before making repair or purchase decisions.</p>
-    </div>
-
-    <h2>1. Acceptance of Terms</h2>
-    <p>By downloading or using BavCheck ("the app"), you agree to be bound by these Terms of Use. If you do not agree, do not use the app.</p>
-
-    <h2>2. Licence</h2>
-    <p>We grant you a personal, non-transferable, non-exclusive licence to use BavCheck on Apple devices you own or control, subject to the App Store Terms of Service. You may not copy, modify, reverse-engineer, or distribute the app.</p>
-
-    <h2>3. Eligibility</h2>
-    <p>You must be at least 17 years old to use BavCheck. By using the app, you confirm you meet this requirement.</p>
-
-    <h2>4. Diagnostic Information Disclaimer</h2>
-    <p>BavCheck reads data from your vehicle's OBD-II port and presents it for informational purposes. The following limitations apply:</p>
-    <ul>
-      <li>Diagnostic results are not guaranteed to be complete, accurate, or up to date</li>
-      <li>AI-generated fault explanations are for guidance only and may not reflect the actual cause of a fault</li>
-      <li>Pre-purchase inspection results do not guarantee a vehicle's condition or history</li>
-      <li>BavCheck is not a certified vehicle inspection tool and cannot replace an official roadworthiness or safety inspection</li>
-      <li>We are not responsible for repair decisions, vehicle purchases, or financial losses based on app output</li>
-    </ul>
-
-    <h2>5. User Responsibilities</h2>
-    <p>You agree to:</p>
-    <ul>
-      <li>Only use the app on vehicles you own or have explicit permission to scan</li>
-      <li>Not use the app while driving or in any way that distracts from operating a vehicle safely</li>
-      <li>Not attempt to exploit, hack, or interfere with the app's systems</li>
-      <li>Provide accurate information when creating an account or adding vehicles</li>
-    </ul>
-
-    <h2>6. In-App Purchases and Subscriptions</h2>
-    <p>BavCheck offers the following optional purchases, processed by Apple:</p>
-    <ul>
-      <li><strong>Owner Plan (monthly subscription)</strong> — unlimited scans, AI diagnostics, PDF reports, health history, up to 3 vehicles</li>
-      <li><strong>Single Inspection (one-time purchase)</strong> — one full pre-purchase inspection with shareable PDF report</li>
-      <li><strong>Dealer/Pro Plan (monthly subscription)</strong> — batch inspections, unlimited vehicles, priority processing</li>
-    </ul>
-    <p>Subscription fees are charged at the start of each billing period. Subscriptions renew automatically unless cancelled at least 24 hours before renewal. Manage subscriptions via iPhone Settings → Apple ID → Subscriptions. We do not offer refunds for partial periods except where required by law.</p>
-
-    <h2>7. Account and Data</h2>
-    <p>BavCheck supports Sign in with Apple for account creation. Guest mode (no account) is also fully supported — all features work offline with local-only data.</p>
-    <p>If you create an account:</p>
-    <ul>
-      <li>Your name, email (or Apple private relay), and a stable Apple user ID are stored in the iOS Keychain on your device only</li>
-      <li>You can delete your account and all associated data at any time via Settings → Delete Account</li>
-      <li>Deletion is immediate and permanent — your vehicle, scan, and account data are wiped from your device</li>
-    </ul>
-
-    <h2>8. Intellectual Property</h2>
-    <p>All content within BavCheck — including the app design, logos, text, vehicle sketches, and AI-generated content — is owned by BavCheck or its licensors. You may not reproduce, distribute, or create derivative works without written permission.</p>
-    <p>BMW, M-series, X-series, and related model names are trademarks of Bayerische Motoren Werke AG. BavCheck is an independent application and is not affiliated with, endorsed by, or connected to BMW AG in any way.</p>
-
-    <h2>9. Limitation of Liability</h2>
-    <p>To the maximum extent permitted by law, BavCheck and its developers shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the app, including but not limited to:</p>
-    <ul>
-      <li>Vehicle damage resulting from following app recommendations</li>
-      <li>Financial loss from vehicle purchase decisions</li>
-      <li>Data loss resulting from app malfunction or device failure</li>
-      <li>Missed faults or incorrect diagnostic information</li>
-    </ul>
-
-    <h2>10. Disclaimer of Warranties</h2>
-    <p>BavCheck is provided "as is" and "as available" without warranties of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement. We do not warrant that the app will be uninterrupted, error-free, or free of viruses.</p>
-
-    <h2>11. Privacy</h2>
-    <p>Your use of BavCheck is also governed by our <a href="privacy.html">Privacy Policy</a>, which is incorporated into these Terms by reference.</p>
-
-    <h2>12. Changes to Terms</h2>
-    <p>We may update these Terms from time to time. Continued use of the app after changes constitutes acceptance of the updated Terms. We will update the date at the top of this page when changes are made.</p>
-
-    <h2>13. Governing Law</h2>
-    <p>These Terms are governed by the laws of Romania, without regard to conflict of law provisions. Disputes shall be resolved in the courts of Romania, unless otherwise required by applicable consumer protection law in your jurisdiction. EU consumers retain the right to bring proceedings before the courts of their country of residence.</p>
-
-    <h2>14. Contact</h2>
-    <p>Questions about these Terms? Contact us at:<br/>
-    <a href="mailto:bavcheck.app@gmail.com">bavcheck.app@gmail.com</a></p>
-  </div>
-
-  <footer>
-    © 2026 BavCheck ·
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="mailto:bavcheck.app@gmail.com">Support</a>
-  </footer>
-
+<div class="wrap">
+<header class="site"><span class="name">BavCheck</span><span class="tag">Premium BMW diagnostics</span></header>
+<h1>Terms of Use</h1>
+<div class="badge">Effective: 6 July 2026</div>
+<div class="disclaimer"><div><div class="t">Not professional advice</div><p>BavCheck is a decision-support tool. Scan results and AI interpretations are provided for informational purposes only and do not constitute professional mechanical, legal, or financial advice. Always consult a qualified BMW technician before making purchase or repair decisions.</p></div></div>
+<section><h2>Acceptance</h2>
+        <p>By downloading, installing, or using BavCheck (&quot;the App&quot;), you agree to be bound by these Terms of Use (&quot;Terms&quot;). If you do not agree, do not use the App. These Terms form a legally binding agreement between you and BavCheck (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;). If you are using the App on behalf of an organisation, you represent that you have authority to bind that organisation to these Terms.</p>
+</section>
+<section><h2>Eligibility</h2>
+        <p>You must be at least 18 years old (or the age of legal majority in your jurisdiction, whichever is higher) to use BavCheck. By using the App you represent that you meet this requirement. The App is not available in jurisdictions where its use would be prohibited by law.</p>
+</section>
+<section><h2>Licence</h2>
+        <p>Subject to your compliance with these Terms and payment of any applicable subscription fees, we grant you a limited, non-exclusive, non-transferable, revocable licence to install and use BavCheck on iOS devices you own or control, solely for your personal or internal business use.</p>
+        <p>You may not: (a) copy, modify, or distribute the App; (b) reverse-engineer, decompile, or disassemble any part of the App; (c) rent, lease, or lend the App to any third party; (d) use the App to build a competing product or service; (e) remove or alter any proprietary notices within the App.</p>
+</section>
+<section><h2>Decision Support — Not Professional Advice</h2>
+        <p>BavCheck is a decision-support platform. Scan results, health scores, AI-generated fault interpretations, and inspection reports are provided for informational purposes only. They are not a substitute for inspection by a qualified BMW technician.</p>
+        <p>We do not guarantee that the App will detect all vehicle faults, or that any interpretation is accurate, complete, or current. Vehicle condition can change rapidly. Before making any purchase or repair decision based on App output, you should have the vehicle independently inspected by a qualified professional.</p>
+        <p>We expressly disclaim all liability for decisions made in reliance on App output.</p>
+</section>
+<section><h2>OBD-II Adapter Disclaimer</h2>
+        <p>BavCheck communicates with your vehicle via a third-party OBD-II Bluetooth adapter. We are not responsible for the quality, safety, or compatibility of third-party adapters. Incorrect adapter usage, a faulty adapter, or disconnection during an active scan may cause unexpected vehicle behaviour on some models.</p>
+        <p>Always ensure the vehicle is stationary and in a safe location before initiating a scan. Never use BavCheck while driving. Scanning a vehicle may affect ECU behaviour on certain models — consult your vehicle&#x27;s documentation before scanning.</p>
+</section>
+<section><h2>No BMW Affiliation</h2>
+        <p>BavCheck is an independent application and is not affiliated with, endorsed by, sponsored by, or otherwise connected to BMW AG, BMW Group, or any of their subsidiaries. All vehicle chassis codes, model names, and technical specifications referenced in the App are used for identification purposes only. BMW and related marks are trademarks of BMW AG.</p>
+</section>
+<section><h2>AI-Generated Content</h2>
+        <p>The App uses Google&#x27;s Gemini API to generate fault interpretations and inspection narratives. AI-generated content may contain errors, omissions, or outdated information. It is provided &quot;as is&quot; without warranty of accuracy or completeness.</p>
+        <p>You acknowledge that AI models can produce incorrect or misleading outputs, and that you will not rely solely on AI-generated content for safety-critical decisions.</p>
+</section>
+<section><h2>Subscriptions and Payments</h2>
+        <p>BavCheck offers optional in-app purchases processed exclusively through the Apple App Store:</p>
+        <ul><li>Owner Plan (€9.99/month, recurring subscription) — up to 20 vehicles in your garage, 60 AI diagnostic scans per calendar month, full DTC details, health scores, repair cost estimates, up to 60 PDF reports. When the 60-report cap is reached, the oldest report (PDF and record) is automatically removed to make room for the new one. PDF files are also automatically deleted 30 days after generation; report metadata is retained and you receive a 7-day advance notification. Subscription renews monthly.</li><li>Single Inspection (€4.99, one-time purchase) — one full pre-purchase inspection with AI analysis and a shareable PDF report; 1 vehicle in your garage (same as Free tier); 1 report stored (a new report permanently replaces the existing one). PDFs are not subject to time-based deletion. Non-refundable once the inspection credit has been used.</li><li>Free Tier — 1 vehicle, 3 AI diagnostic scans per day (Sign in with Apple required), first 3 DTCs shown with full detail, 1 report stored; when the 1-report cap is reached, the existing report is replaced. Health scores, repair estimates, and PDF export are not available.</li></ul>
+        <p>By purchasing you agree to Apple&#x27;s payment terms. Subscription fees are charged at the start of each billing period. Subscriptions automatically renew unless cancelled at least 24 hours before the end of the current period. Manage or cancel subscriptions via Settings → Apple ID → Subscriptions on your iPhone. We reserve the right to change pricing with 30 days&#x27; notice; price changes take effect at your next renewal.</p>
+</section>
+<section><h2>Single Inspection Credits</h2>
+        <p>When you purchase a Single Inspection, you receive one inspection credit linked to your Apple ID.</p>
+        <ul><li>Credits are consumed upon successful generation of the PDF inspection report. If PDF generation fails due to an App error before the report is produced, the credit is not consumed.</li><li>Credits do not expire — you may use your credit at any time after purchase.</li><li>Credits are non-refundable once consumed. Apple&#x27;s standard refund policies apply to unused credits before consumption.</li><li>Credits are tied to the Apple account used at the time of purchase and cannot be transferred to another account.</li><li>The garage limit is 1 vehicle (same as the Free tier) — purchasing additional credits does not increase the garage limit.</li><li>1 report is stored at any time. When a new report is generated, the existing report (PDF and record) is permanently replaced. PDF files for Single Inspection reports are not subject to time-based deletion.</li><li>Existing vehicles, scans, and report records are retained after the credit is consumed and do not expire.</li></ul>
+</section>
+<section><h2>Rate Limiting</h2>
+        <p>To ensure fair access for all users, BavCheck applies the following usage limits:</p>
+        <ul><li>Free-tier users are limited to 3 AI diagnostic scans per day per account. The daily limit resets at midnight UTC. Sign in with Apple is required to use AI features.</li><li>Owner Plan subscribers are limited to 60 AI diagnostic scans per calendar month. The monthly limit resets on the 1st of each calendar month.</li><li>Single Inspection credit holders are not subject to a per-call AI rate limit; the inspection credit itself is the gate.</li></ul>
+        <p>We reserve the right to adjust rate limits at any time. Continued use of the App following a limit change constitutes acceptance of the updated limits. We will endeavour to notify users of material changes via an in-app notice.</p>
+</section>
+<section><h2>User Content</h2>
+        <p>You retain ownership of any content you create using the App (scan data, inspection notes, reports). By using the App you grant us a limited, royalty-free licence to process that content to provide the service to you. We do not claim ownership of your data.</p>
+        <p>You are responsible for the accuracy of information you input (vehicle details, inspection notes). Do not input false, misleading, or defamatory information.</p>
+</section>
+<section><h2>Prohibited Uses</h2>
+        <p>You agree not to use BavCheck to: (a) violate any applicable law or regulation; (b) scan vehicles you do not own or have explicit permission to scan; (c) generate fraudulent pre-purchase inspection reports; (d) interfere with or disrupt the App or its connected services; (e) attempt to gain unauthorised access to our systems; (f) use automated tools to scrape or extract data from the App.</p>
+</section>
+<section><h2>Limitation of Liability</h2>
+        <p>To the maximum extent permitted by applicable law, BavCheck and its directors, employees, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the App, including but not limited to: vehicle damage, loss of data, personal injury, property damage, financial loss, or reliance on App output.</p>
+        <p>Our total aggregate liability to you for any claim arising from these Terms or your use of the App shall not exceed the greater of (a) the total subscription fees you paid in the 12 months preceding the claim, or (b) €100.</p>
+        <p>Some jurisdictions do not allow the exclusion or limitation of liability for consequential damages. In those jurisdictions our liability is limited to the fullest extent permitted by law.</p>
+</section>
+<section><h2>Warranty Disclaimer</h2>
+        <p>THE APP IS PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, OR NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE APP WILL BE UNINTERRUPTED, ERROR-FREE, OR THAT ANY DEFECTS WILL BE CORRECTED.</p>
+</section>
+<section><h2>Termination</h2>
+        <p>We may suspend or terminate your access to BavCheck at any time if you breach these Terms, engage in fraudulent activity, or if we are required to do so by law. You may stop using the App at any time. Upon termination, your licence to use the App ends immediately. Provisions of these Terms that by their nature should survive termination (including liability limitations and dispute resolution) will survive.</p>
+</section>
+<section><h2>Governing Law &amp; Disputes</h2>
+        <p>These Terms are governed by the laws of Ireland, without regard to its conflict of law provisions. You agree to submit to the exclusive jurisdiction of the courts of Ireland for any dispute arising from these Terms or the App, except where prohibited by applicable consumer protection law in your jurisdiction.</p>
+        <p>Consumers in the European Union retain the right to bring proceedings before the courts of their country of residence. Nothing in these Terms affects statutory rights available to consumers under applicable law.</p>
+</section>
+<section><h2>Changes to Terms</h2>
+        <p>We may update these Terms from time to time. We will notify you of material changes via an in-app notice or email. If you continue to use BavCheck after updated Terms take effect, you accept the revised Terms. If you do not agree with the revised Terms, you must stop using the App and cancel your subscription.</p>
+</section>
+<footer class="note"><strong>Legal enquiries</strong>For legal questions or support, contact <a href="mailto:bavcheck.app@gmail.com">bavcheck.app@gmail.com</a>.</footer>
+<p style="margin-top:28px"><a href="./">&larr; Back to BavCheck</a></p>
+<div class="foot">BavCheck — independent BMW diagnostics. Not affiliated with BMW AG.</div>
+</div>
 </body>
 </html>
