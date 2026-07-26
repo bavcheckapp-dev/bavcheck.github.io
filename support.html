@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>BavCheck — Support</title>
+<style>:root{
+  --bg:#0A0A0B; --card:#141416; --line:#26262a;
+  --text:#EDEDEF; --dim:#B4B4BC; --mute:#7A7A83;
+  --cyan:#00AEEF; --amber:#F5A623;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#F6F7F9; --card:#FFFFFF; --line:#E2E4E8;
+         --text:#1A1A1E; --dim:#3C3C44; --mute:#6A6A72; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:48px 22px 80px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+header.site{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+header.site .name{font-size:22px;font-weight:700;letter-spacing:.5px}
+header.site .tag{color:var(--mute);font-size:13px}
+h1{font-size:30px;margin:.2em 0 .1em;letter-spacing:-.02em}
+section{margin:30px 0}
+section h2{color:var(--cyan);font-size:12px;font-weight:600;letter-spacing:1.4px;
+  text-transform:uppercase;margin:0 0 10px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+section p{color:var(--dim);margin:0 0 12px}
+section ul{color:var(--dim);margin:0 0 12px;padding-left:20px}
+section li{margin:0 0 8px}
+.card{padding:18px 20px;margin:14px 0;background:var(--card);
+  border:1px solid var(--line);border-radius:12px}
+.card .q{color:var(--text);font-weight:600;margin:0 0 6px}
+.card .a{color:var(--dim);margin:0;font-size:14px}
+.disclaimer{display:flex;gap:12px;padding:16px;margin:26px 0;
+  background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.3);border-radius:12px}
+.disclaimer .t{color:var(--amber);font-size:11px;font-weight:700;letter-spacing:1.2px;
+  text-transform:uppercase;margin-bottom:6px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.disclaimer p{color:var(--dim);margin:0;font-size:14px}
+.contact{display:block;padding:18px 20px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;font-size:17px;font-weight:600;margin:18px 0}
+.contact:hover{border-color:var(--cyan);text-decoration:none}
+.contact .sub{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:3px}
+.foot{margin-top:60px;color:var(--mute);font-size:12px;text-align:center}
+.back{display:inline-block;margin-bottom:18px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">&larr; BavCheck</a>
+<header class="site"><span class="name">BavCheck</span>
+<span class="tag">Support</span></header>
+<h1>Support &amp; Help</h1>
+<p style="color:var(--dim);max-width:60ch">Questions, issues, or feedback about BavCheck — start here, or
+email us directly.</p>
+
+<a class="contact" href="mailto:bavcheck.app@gmail.com">Email Support
+  <span class="sub">bavcheck.app@gmail.com — we reply within a few days</span></a>
+
+<section>
+<h2>Frequently Asked</h2>
+
+<div class="card">
+  <p class="q">What do I need to run a scan?</p>
+  <p class="a">A BMW (any model with an OBD-II diagnostic port, typically 2000 or newer) and a
+  compatible Bluetooth OBD-II adapter, such as a VEEPEAK. Plug the adapter into the vehicle's
+  diagnostic port, pair it with your iPhone, and start a scan from the app.</p>
+</div>
+
+<div class="card">
+  <p class="q">I don't have an adapter yet — can I still use the app?</p>
+  <p class="a">Yes. You can browse the Dashboard, History, and Reports, review the paywall and
+  subscription options, and read through onboarding without any hardware connected. A live scan
+  does require the adapter.</p>
+</div>
+
+<div class="card">
+  <p class="q">Why does my scan need Bluetooth permission?</p>
+  <p class="a">BavCheck connects to your OBD-II adapter over Bluetooth Low Energy to read fault
+  codes and sensor data. Location and Bluetooth permissions are only requested when you
+  explicitly start a scan or connect an adapter — never automatically.</p>
+</div>
+
+<div class="card">
+  <p class="q">What's the difference between the free tier, Single Inspection, and Owner Plan?</p>
+  <p class="a">Free gives you 3 AI-powered fault explanations per day and unlimited manual
+  fault-code reading. Single Inspection (€4.99, one-time) unlocks one complete pre-purchase
+  inspection with an AI buy verdict and a PDF report. Owner Plan (€9.99/month) adds up to 20
+  vehicles, 60 AI scans per month, up to 60 stored PDF reports, and full 14-month health history.</p>
+</div>
+
+<div class="card">
+  <p class="q">I bought a Single Inspection credit but haven't used it yet — will I lose it if I
+  get a new phone?</p>
+  <p class="a">Your credit is tied to your Apple ID and syncs via iCloud Keychain, so it should
+  follow you to a new device automatically as long as iCloud Keychain is enabled in your iOS
+  Settings. If you're missing a credit you paid for, email us and we'll help sort it out.</p>
+</div>
+
+<div class="card">
+  <p class="q">How do I cancel my Owner Plan subscription?</p>
+  <p class="a">Subscriptions are managed entirely through Apple, not BavCheck. On your iPhone, go
+  to Settings &rarr; [your name] &rarr; Subscriptions &rarr; BavCheck, and cancel from there.
+  Deleting your BavCheck account does not cancel an active subscription — you'll need to cancel
+  it separately in Settings.</p>
+</div>
+
+<div class="card">
+  <p class="q">Is my data shared with BMW or anyone else?</p>
+  <p class="a">No. BavCheck is independent and has no relationship with BMW. Your VIN is masked
+  before it's ever sent to our AI service, and full details are in our
+  <a href="privacy.html">Privacy Policy</a>.</p>
+</div>
+
+</section>
+
+<div class="disclaimer">
+  <div>
+    <div class="t">Not affiliated with BMW</div>
+    <p>BavCheck is an independent diagnostic tool. It is not affiliated with, endorsed by, or
+    sponsored by Bayerische Motoren Werke AG (BMW).</p>
+  </div>
+</div>
+
+<div class="foot">BavCheck — independent BMW diagnostics. Not affiliated with BMW AG.</div>
+</div>
+</body>
+</html>
