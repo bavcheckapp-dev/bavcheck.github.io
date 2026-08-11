@@ -8,6 +8,15 @@ Reads:
 Writes (next to this script):
   index.html, privacy.html, terms.html, 404.html
 
+NOT generated: support.html is hand-maintained. It is still published, and index.html
+links to it — that link is emitted here, so it survives regeneration. It was previously
+added by editing index.html directly on GitHub, which meant the next run of this script
+silently deleted it. Any future page must be linked from here, not from the built output.
+
+Its FAQ repeats tier limits that are enforced in code, so check it against
+SubscriptionService/RateLimiter whenever those change: it claimed "unlimited manual
+fault-code reading" while free users have only seen the first 3 DTCs in full detail.
+
 Run from anywhere:
   python3 build.py --app /Users/adriangratar/BavCheck
 
@@ -215,7 +224,9 @@ pre-purchase inspection reports. The documents below govern its use.</p>
   <li><a href="privacy.html">Privacy Policy
     <span class="sub">What we collect, how it's used, and your GDPR/CCPA rights</span></a></li>
   <li><a href="terms.html">Terms of Use
-    <span class="sub">Licence, subscriptions, disclaimers, and limitations</span></a></li>
+    <span class="sub">Licence, subscriptions, refunds, disclaimers, and limitations</span></a></li>
+  <li><a href="support.html">Support
+    <span class="sub">FAQ, troubleshooting, and contact — bavcheck.app@gmail.com</span></a></li>
   <li><a href="mailto:bavcheck.app@gmail.com">Contact &amp; Support
     <span class="sub">bavcheck.app@gmail.com — privacy, legal, and support requests</span></a></li>
 </ul>
