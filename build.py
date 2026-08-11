@@ -209,7 +209,20 @@ def legal_page(kind, src):
                "<a href=\"mailto:bavcheck.app@gmail.com\">bavcheck.app@gmail.com</a>.")
     label = "Contact us" if kind == "privacy" else "Legal enquiries"
     parts.append(f'<footer class="note"><strong>{label}</strong>{contact}</footer>')
-    parts.append('<p style="margin-top:28px"><a href="./">&larr; Back to BavCheck</a></p>')
+    # Cross-links to the sibling documents. Each page previously offered only "back to
+    # index", so a reader on the Privacy Policy had no route to the Terms or to Support
+    # without going up a level — and Apple expects the Terms and Privacy Policy to be
+    # reachable wherever either is presented.
+    sibling = ('<a href="terms.html">Terms of Use</a>' if kind == "privacy"
+               else '<a href="privacy.html">Privacy Policy</a>')
+    parts.append(
+        '<p style="margin-top:28px">'
+        '<a href="./">&larr; Back to BavCheck</a>'
+        f'<span style="color:var(--mute)"> &nbsp;·&nbsp; </span>{sibling}'
+        '<span style="color:var(--mute)"> &nbsp;·&nbsp; </span>'
+        '<a href="support.html">Support</a>'
+        '</p>'
+    )
     return page(f"BavCheck — {title}", "\n".join(parts))
 
 
